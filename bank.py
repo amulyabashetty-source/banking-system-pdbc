@@ -30,23 +30,28 @@ class BANK:
 
         name = input("Enter Holder Name: ")
 
+        # age validation
         while True:
-            age = int(input("Enter Age: "))
-            if age >= 18:
-                break
-            else:
-                print("Age must be 18 or above")
+            try:
+                age = int(input("Enter Age: "))
+                if age >= 18:
+                    break
+                else:
+                    print("Age must be 18 or above")
+            except ValueError:
+                print("Invalid age. Enter a number.")
 
         aadhar = input("Enter Aadhar: ")
         mobile = input("Enter Mobile: ")
 
+        # account type validation
         while True:
             account_type = input("Enter account type (saving/zero): ").lower()
 
             if account_type in ["saving", "zero"]:
                 break
             else:
-                print("Invalid account type")
+                print("Invalid account type. Enter saving or zero.")
 
         balance = 1000 if account_type == "saving" else 500
 
@@ -97,7 +102,16 @@ class BANK:
             print("Account not found")
             return
 
-        amount = float(input("Enter deposit amount: "))
+        # deposit validation
+        while True:
+            try:
+                amount = float(input("Enter deposit amount: "))
+                if amount > 0:
+                    break
+                else:
+                    print("Amount must be greater than 0")
+            except ValueError:
+                print("Invalid input. Enter a number.")
 
         sql = "UPDATE holder_details SET Balance = Balance + %s WHERE Account_Number=%s"
 
@@ -128,7 +142,16 @@ class BANK:
             print("Account not found")
             return
 
-        amount = float(input("Enter withdraw amount: "))
+        # withdraw validation
+        while True:
+            try:
+                amount = float(input("Enter withdraw amount: "))
+                if amount > 0:
+                    break
+                else:
+                    print("Amount must be greater than 0")
+            except ValueError:
+                print("Invalid input. Enter a number.")
 
         sql = "SELECT Balance FROM holder_details WHERE Account_Number=%s"
 
@@ -175,7 +198,7 @@ class BANK:
         data = cursor.fetchone()
 
         if data:
-            print("Balance:", data[0])
+            print(f"Balance: ₹{data[0]:.2f}")
         else:
             print("Account not found")
 
@@ -207,7 +230,7 @@ class BANK:
             print("Mobile         :", data[4])
             print("Aadhar         :", data[5])
             print("IFSC           :", data[6])
-            print("Balance        :", data[7])
+            print(f"Balance        : ₹{data[7]:.2f}")
             print("Created Date   :", data[8])
 
         con.close()
@@ -231,13 +254,11 @@ class BANK:
             print("No transactions found")
 
         else:
-
             for r in rows:
-
                 print("Transaction ID :", r[0])
                 print("Account Number :", r[1])
                 print("Type           :", r[2])
-                print("Amount         :", r[3])
+                print(f"Amount         : ₹{r[3]:.2f}")
                 print("Time           :", r[4])
                 print("-----------------------------")
 
